@@ -9,8 +9,15 @@ import {
 } from "./projects";
 
 describe("project registry", () => {
-  it("contains an experiment, a documented case study, and a planned project", () => {
-    expect(projects).toHaveLength(3);
+  it("contains an experiment, documented case studies, and a planned project", () => {
+    expect(projects).toHaveLength(4);
+    expect(getProjectBySlug("busbar-duct")).toMatchObject({
+      contentRoute: "/projects/busbar-duct",
+      demoRoute: null,
+      projectType: PROJECT_TYPE.CASE_STUDY,
+      sourceUrl: null,
+      status: PROJECT_STATUS.EXPERIMENTAL,
+    });
     expect(getProjectBySlug("grain-growth")).toMatchObject({
       demoRoute: "/simulations/grain-growth",
       projectType: PROJECT_TYPE.INTERACTIVE_EXPERIMENT,

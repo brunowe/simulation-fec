@@ -13,6 +13,7 @@ Simulation Lab is Bruno Weber's public portfolio for numerical modelling, scient
 | Project | Status | Method | What is available |
 | --- | --- | --- | --- |
 | [Grain Growth Model](https://brunoweber.dev/simulations/grain-growth) | Experimental | 2D neighbor-copy Monte Carlo Potts variant | Seeded initialization, in-browser evolution, live metrics, controls, model notes, and references |
+| [Busbar Duct Calculator](https://brunoweber.dev/projects/busbar-duct) | Experimental | IEC 60865-1 short-circuit effects, two compared methods | Case study and a browser calculator for LV busbar ducts and MV switchgear busbars, with traceable equations and two reference cases as tests |
 | Laser FEM | Planned | Finite element method | Catalogue entry only; its governing model and implementation scope have not yet been defined |
 
 “Experimental” means the software runs and is tested, while its scientific output remains qualitative and uncalibrated. “Planned” does not imply that a demo, result, or delivery date exists.
