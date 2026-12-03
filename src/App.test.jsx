@@ -127,7 +127,7 @@ describe("Bruno Weber - Simulation Lab", () => {
     visit("/projects/busbar-duct");
 
     expect(
-      await screen.findByRole("heading", { name: /busbar duct calculator\s*report and standard, side by side/i }),
+      await screen.findByRole("heading", { name: /busbar duct calculator\s*auditable busbar checks/i }),
     ).toBeInTheDocument();
     await waitFor(() => {
       expect(document.title).toBe("Busbar Duct Calculator | Bruno Weber - Simulation Lab");

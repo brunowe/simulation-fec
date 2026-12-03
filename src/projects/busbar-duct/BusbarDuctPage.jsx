@@ -76,7 +76,7 @@ export default function BusbarDuctPage() {
               <p className="eyebrow">Engineering calculation case study</p>
               <h1>
                 Busbar Duct Calculator
-                <em>Report and standard, side by side.</em>
+                <em>Auditable busbar checks.</em>
               </h1>
               <div className="busbar-hero__status">
                 <StatusBadge status={project.status} />
