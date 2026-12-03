@@ -13,7 +13,7 @@ export const busbarDuctMethodSteps = Object.freeze([
   }),
   Object.freeze({
     number: "03",
-    title: "Make every number traceable",
+    title: "Show the working behind each value",
     copy: "Attach to each value its numbered equation, the substituted values, a symbol legend, the units and the source it comes from.",
   }),
   Object.freeze({
