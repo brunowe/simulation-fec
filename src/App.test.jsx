@@ -142,7 +142,7 @@ describe("Bruno Weber - Simulation Lab", () => {
     expect(screen.queryByText(/petrobras|p-79/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open the calculator/i })).toHaveAttribute(
       "href",
-      "https://dutos.bwot.tech",
+      "https://dutos.bwot.tech/en/",
     );
   });
 

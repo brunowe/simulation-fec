@@ -169,8 +169,8 @@ export default function BusbarDuctPage() {
             <figcaption>
               <span>
                 Inputs, numbered checks with utilization, and the selected
-                clause with both methods compared. The interface is in
-                Portuguese.
+                clause with both methods compared. The interface is
+                available in English and Portuguese.
               </span>
               <span>13.8 kV example, 2,500 A / 31.5 kA</span>
             </figcaption>

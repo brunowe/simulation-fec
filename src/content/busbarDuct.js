@@ -1,4 +1,4 @@
-export const BUSBAR_DUCT_TOOL_URL = "https://dutos.bwot.tech";
+export const BUSBAR_DUCT_TOOL_URL = "https://dutos.bwot.tech/en/";
 
 export const busbarDuctMethodSteps = Object.freeze([
   Object.freeze({
@@ -104,7 +104,6 @@ export const busbarDuctLimitations = Object.freeze([
   "LV clearances follow IEC 61439-1 values recalled without the source text and are marked as provisional.",
   "Creepage distance, internal arc, type tests and flexible substation conductors are not covered.",
   "The two reference cases come from one third-party report and one published example; no tested switchgear data was available.",
-  "The interface and the issued report are in Portuguese.",
 ]);
 
 export const busbarDuctDemonstrates = Object.freeze([
