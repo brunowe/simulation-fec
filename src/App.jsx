@@ -10,6 +10,9 @@ const GrainGrowthPage = lazy(
 const WeldVisionPage = lazy(
   () => import("./projects/weldvision/WeldVisionPage"),
 );
+const BusbarDuctPage = lazy(
+  () => import("./projects/busbar-duct/BusbarDuctPage"),
+);
 
 function RouteFallback() {
   return (
@@ -40,6 +43,14 @@ export default function App() {
             </Suspense>
           }
           path="/projects/weldvision"
+        />
+        <Route
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <BusbarDuctPage />
+            </Suspense>
+          }
+          path="/projects/busbar-duct"
         />
         <Route element={<NotFoundPage />} path="*" />
       </Routes>

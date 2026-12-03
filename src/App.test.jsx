@@ -10,6 +10,7 @@ import {
   modelLimitations,
   modelParameters,
 } from "./content/grainGrowth";
+import { busbarDuctFindings } from "./content/busbarDuct";
 import {
   weldVisionDoesNotDemonstrate,
   weldVisionMetrics,
@@ -88,6 +89,7 @@ describe("Bruno Weber - Simulation Lab", () => {
     expect(screen.getByText(/bruno weber - simulation lab is/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Grain Growth Model" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "WeldVision" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Busbar Duct Calculator" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Laser FEM" })).toBeInTheDocument();
     expect(screen.getAllByText("Experimental")).not.toHaveLength(0);
     expect(screen.getAllByText("In development")).not.toHaveLength(0);
@@ -112,14 +114,36 @@ describe("Bruno Weber - Simulation Lab", () => {
     expect(
       screen.getAllByRole("link", { name: /explore grain growth|open experiment/i }),
     ).not.toHaveLength(0);
-    expect(screen.getByRole("link", { name: /read case study/i })).toHaveAttribute(
-      "href",
-      "/projects/weldvision",
-    );
+    expect(
+      screen.getAllByRole("link", { name: /read case study/i }).map((link) => link.getAttribute("href")),
+    ).toEqual(["/projects/weldvision", "/projects/busbar-duct"]);
 
     const laserCard = screen.getByRole("heading", { name: "Laser FEM" }).closest("article");
     expect(within(laserCard).getByText("No demo available")).toBeInTheDocument();
     expect(within(laserCard).queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("loads the busbar duct case study with its evidence boundary and findings", async () => {
+    visit("/projects/busbar-duct");
+
+    expect(
+      await screen.findByRole("heading", { name: /busbar duct calculator\s*every number traceable/i }),
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.title).toBe("Busbar Duct Calculator | Bruno Weber - Simulation Lab");
+    });
+    expect(screen.getByText(/not a certified engineering tool/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("img")).toHaveLength(2);
+    const findings = screen.getByRole("table", { name: /findings from the two reference cases/i });
+    expect(within(findings).getAllByRole("row")).toHaveLength(busbarDuctFindings.length + 1);
+    expect(within(findings).getAllByText("Changes the verdict")).toHaveLength(
+      busbarDuctFindings.filter((item) => item.changesVerdict).length,
+    );
+    expect(screen.queryByText(/petrobras|p-79/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /open the calculator/i })).toHaveAttribute(
+      "href",
+      "https://dutos.bwot.tech",
+    );
   });
 
   it("loads WeldVision directly with documented optical results and a separate thermal state", async () => {

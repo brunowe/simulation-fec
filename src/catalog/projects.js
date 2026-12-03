@@ -74,6 +74,33 @@ export const projects = Object.freeze([
     ]),
   }),
   Object.freeze({
+    slug: "busbar-duct",
+    title: "Busbar Duct Calculator",
+    summary:
+      "A traceable browser calculator for the thermal and short-circuit checks of busbar ducts and switchgear busbars, comparing a third-party report's method with IEC 60865-1.",
+    scientificArea: "Power distribution equipment",
+    numericalMethod: "IEC 60865-1 short-circuit effects",
+    status: PROJECT_STATUS.EXPERIMENTAL,
+    projectType: PROJECT_TYPE.CASE_STUDY,
+    availability: "Interactive tool + case study",
+    execution: "In-browser",
+    actionLabel: "Read case study",
+    technologies: Object.freeze(["TypeScript", "React", "Vitest"]),
+    demoRoute: null,
+    contentRoute: "/projects/busbar-duct",
+    sourceUrl: null,
+    hypotheses: Object.freeze([
+      "Rigid copper busbars under a three-phase short circuit",
+      "Adiabatic short-circuit heating for 1 to 3 seconds",
+      "Table-derived factors with recorded manual overrides",
+    ]),
+    limitations: Object.freeze([
+      "IEC 60865-1 parameters remain provisional until checked against the standard's text",
+      "Not a certified tool; results need review by a responsible engineer",
+      "Creepage, internal arc and type tests are not covered",
+    ]),
+  }),
+  Object.freeze({
     slug: "laser-fem",
     title: "Laser FEM",
     summary:
