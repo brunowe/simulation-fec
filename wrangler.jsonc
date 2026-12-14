@@ -1,0 +1,13 @@
+// Publicação na Cloudflare (Workers Builds). O Netlify continua usando o netlify.toml.
+{
+  "name": "brunoweber-dev",
+  "compatibility_date": "2026-12-14",
+  "build": {
+    // Copia os cabeçalhos só no build da Cloudflare, para não duplicar os do netlify.toml.
+    "command": "pnpm build && cp cloudflare/_headers dist/_headers"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
