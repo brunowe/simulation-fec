@@ -2,6 +2,12 @@
 {
   "name": "brunoweber-dev",
   "compatibility_date": "2026-12-14",
+  // O site só responde em brunoweber.dev; as prévias das branches continuam públicas.
+  "workers_dev": false,
+  "preview_urls": true,
+  // Exigido pelo `wrangler preview` dos builds de branch; vazio porque o site não tem variáveis nem bindings.
+  "previews": {},
+  "routes": [{ "pattern": "brunoweber.dev", "custom_domain": true }],
   "build": {
     // Copia os cabeçalhos só no build da Cloudflare, para não duplicar os do netlify.toml.
     "command": "pnpm build && cp cloudflare/_headers dist/_headers"
